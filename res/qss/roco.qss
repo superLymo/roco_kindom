@@ -33,7 +33,7 @@ QWK--WindowBar>QAbstractButton#roco-min-button {
 }
 
 QWK--WindowBar>QAbstractButton#roco-min-button:hover,
-QWK--WindowBar>QAbstractButton#rocomin-button:pressed {
+QWK--WindowBar>QAbstractButton#roco-min-button:pressed {
     background-color: rgba(0, 0, 0, 15%);
 }
 

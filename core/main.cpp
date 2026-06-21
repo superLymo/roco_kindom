@@ -9,7 +9,7 @@
 
 #include "roco_window/rocoWindow.h"
 #include "packet/sendProxy.h"
-#include "detour_function/detourFuncs.h"
+#include "detours/detourFuncs.h"
 
 
 int main(int argc, char *argv[])

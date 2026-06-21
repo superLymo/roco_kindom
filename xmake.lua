@@ -10,7 +10,7 @@ target("roco_launcher")
     add_includedirs("core/")
     
     add_files(
-        "core/detour_function/*.cpp",
+        "core/detours/*.cpp",
         "core/game_manager/*",
         "core/packet/*",
         "core/roco_window/*",
