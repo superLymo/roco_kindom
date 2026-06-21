@@ -39,6 +39,8 @@ public:
 
     static auto ref() -> sendProxy &;
 
+    static auto detourSend(SOCKET s, char const * buf, int len, int flags) -> int;
+
     auto submit(SOCKET sourceSock, char const * buf, int len, int flags) -> bool;
     auto submit(QByteArray && packetData) -> bool;
 

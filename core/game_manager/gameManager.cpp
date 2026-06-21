@@ -11,7 +11,7 @@ auto gameManager::nothingToDo() -> void {
 }
 
 auto gameManager::healPetsInBag() -> void {
-    this->opQue.try_enqueue(operation::head_pets_in_bag);
+    this->opQue.try_enqueue(operation::heal_pets_in_bag);
 }
 
 auto gameManager::timeFreeze() -> void {
@@ -42,7 +42,7 @@ gameManager::gameManager(QObject *parent)
             this->opQue.wait_dequeue(opValue);
 
             switch (opValue) {
-            case operation::head_pets_in_bag: {
+            case operation::heal_pets_in_bag: {
                 sendProxy::ref().submit(QByteArray::fromHex(QStringLiteral("95270000000B001809FF8FEE000000000000000400000000").toLocal8Bit()));
 
                 break;

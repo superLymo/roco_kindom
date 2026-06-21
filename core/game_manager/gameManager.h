@@ -17,7 +17,7 @@ class gameManager : public QObject
 private:
     enum class operation {
         nothing_to_do,
-        head_pets_in_bag,
+        heal_pets_in_bag,
         time_freeze,
     };
 

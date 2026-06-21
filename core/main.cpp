@@ -9,7 +9,6 @@
 
 #include "roco_window/rocoWindow.h"
 #include "packet/sendProxy.h"
-#include "detours/detourFuncs.h"
 
 
 int main(int argc, char *argv[])
@@ -57,7 +56,7 @@ int main(int argc, char *argv[])
     decltype(pTargetFunc) pOriginalFunc {};
 
     if (MH_CreateHook(reinterpret_cast<LPVOID>(pTargetFunc),
-                      reinterpret_cast<LPVOID>(&roco::detourSend),
+                      reinterpret_cast<LPVOID>(&roco::sendProxy::detourSend),
                       reinterpret_cast<LPVOID*>(&pOriginalFunc)) != MH_OK) {
         qDebug() << __LINE__ << '\n';
 

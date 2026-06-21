@@ -20,6 +20,23 @@ auto sendProxy::ref() -> sendProxy & {
     return sender;
 }
 
+auto sendProxy::detourSend(SOCKET s, char const * buf, int len, int flags) -> int {
+    if (len >= 26 &&
+        *reinterpret_cast<quint32 const *>(buf) == static_cast<quint32>(qToBigEndian(0x7467775F)) &&
+        *reinterpret_cast<quint32 const *>(buf + 22) == static_cast<quint32>(qToBigEndian(0x7A6F6E65))
+        ) {
+        ref().setSendSocket(s);
+    }
+
+    if (roco::sendProxy::ref().getSendSocket() == s) {
+        ref().submit(s, buf, len, flags);
+
+        return len;
+    }
+
+    return ref().getSendFunc()(s, buf, len, flags);
+}
+
 auto sendProxy::submit(SOCKET sourceSock, char const * buf, int len, int flags) -> bool {
     return pkts.try_enqueue(std::make_pair(QByteArray(buf, len), packetMeta{sourceSock, flags}));
 }
