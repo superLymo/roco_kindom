@@ -1,3 +1,5 @@
+#pragma comment(linker, R"(/subsystem:"console")")
+
 #include <winsock2.h>
 #include <Windows.h>
 
