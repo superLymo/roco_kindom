@@ -2,6 +2,8 @@
 
 #include <WinSock2.h>
 
+#include <atomic>
+
 #include "qobject.h"
 #include "qtmetamacros.h"
 #include <QObject>
@@ -11,7 +13,8 @@ class recvProxy : public QObject {
     Q_OBJECT
 
 private:
-    SOCKET origin {};
+    std::atomic<decltype(&recv)> originFunc {};
+    std::atomic<SOCKET> recvSock {};
 
 private:
     explicit recvProxy(QObject * parent = nullptr);

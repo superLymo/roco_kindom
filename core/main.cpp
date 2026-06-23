@@ -11,7 +11,7 @@
 
 #include "roco_window/roco_window.h"
 #include "packet/send_proxy.h"
-#include "utils/hook.h"
+#include "utils/hook.hpp"
 
 
 int main(int argc, char *argv[])
