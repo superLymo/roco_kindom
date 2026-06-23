@@ -1,8 +1,8 @@
 #include <thread>
 
-#include "gameManager.h"
+#include "game_manager.h"
 
-#include "packet/sendProxy.h"
+#include "packet/send_proxy.h"
 
 namespace roco {
 

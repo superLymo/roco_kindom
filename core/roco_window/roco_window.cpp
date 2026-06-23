@@ -6,9 +6,9 @@
 #include <QWKWidgets/widgetwindowagent.h>
 #include "widgetframe/windowbar.h"
 #include "widgetframe/windowbutton.h"
-#include "game_manager/gameManager.h"
+#include "game_manager/game_manager.h"
 
-#include "rocoWindow.h"
+#include "roco_window.h"
 #include "ui_rocoWindow.h"
 
 namespace roco {

@@ -9,8 +9,8 @@
 
 #include <MinHook.h>
 
-#include "roco_window/rocoWindow.h"
-#include "packet/sendProxy.h"
+#include "roco_window/roco_window.h"
+#include "packet/send_proxy.h"
 
 
 int main(int argc, char *argv[])
