@@ -11,21 +11,12 @@
 
 #include "roco_window/roco_window.h"
 #include "packet/send_proxy.h"
+#include "utils/hook.h"
 
 
 int main(int argc, char *argv[])
 {
-    // WSADATA wsadt;
-
-    // if (WSAStartup(MAKEWORD(2, 2), &wsadt) != NO_ERROR) {
-    //     qDebug() << "wsa start up failed!\n";
-
-    //     return EXIT_FAILURE;
-    // }
-
-    if (MH_Initialize() != MH_OK) {
-        qDebug() << __LINE__ << '\n';
-
+    if (!roco::initHook()) {
         return EXIT_FAILURE;
     }
 
@@ -39,37 +30,7 @@ int main(int argc, char *argv[])
         qtApp.setStyleSheet(qss.readAll());
     }
 
-    auto ws2Handle {GetModuleHandleA("ws2_32")};
-
-    if (!ws2Handle) {
-        qDebug() << "wsw_32 module cannot be loaded!\n";
-
-        return EXIT_FAILURE;
-    }
-
-    auto pTargetFunc {reinterpret_cast<decltype(&send)>(GetProcAddress(ws2Handle, "send"))};
-
-    if (!pTargetFunc) {
-        qDebug() << "send func cannot be found!\n";
-
-        return EXIT_FAILURE;
-    }
-
-    decltype(pTargetFunc) pOriginalFunc {};
-
-    if (MH_CreateHook(reinterpret_cast<LPVOID>(pTargetFunc),
-                      reinterpret_cast<LPVOID>(&roco::sendProxy::detourSend),
-                      reinterpret_cast<LPVOID*>(&pOriginalFunc)) != MH_OK) {
-        qDebug() << __LINE__ << '\n';
-
-        return EXIT_FAILURE;
-    }
-
-    roco::sendProxy::ref().setSendFunc(pOriginalFunc);
-
-    if (MH_EnableHook(MH_ALL_HOOKS) != MH_OK) {
-        qDebug() << __LINE__ << '\n';
-
+    if (!roco::enableHook()) {
         return EXIT_FAILURE;
     }
 
@@ -81,19 +42,13 @@ int main(int argc, char *argv[])
     rocoApp.gameOver();
     roco::sendProxy::ref().gameOver();
 
-    if (MH_DisableHook(MH_ALL_HOOKS) != MH_OK) {
-        qDebug() << __LINE__ << '\n';
-
+    if (!roco::disableHook()) {
         return EXIT_FAILURE;
     }
 
-    if (MH_Uninitialize() != MH_OK) {
-        qDebug() << __LINE__ << '\n';
-
+    if (!roco::delHook()) {
         return EXIT_FAILURE;
     }
-
-    // WSACleanup();
 
     return qtAppRet;
 }
